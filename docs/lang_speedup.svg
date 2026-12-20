@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 420" width="100%" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif">
+  <rect width="920" height="420" rx="14" fill="#0d1117"/>
+  <text x="460" y="38" text-anchor="middle" fill="#f0f6fc" font-size="20" font-weight="700">Ten-Language Speedup vs. Standard-Library Sort (1M uint32_t)</text>
+  <text x="460" y="60" text-anchor="middle" fill="#8b949e" font-size="13">Native NexusSort across compiled/JIT languages and C-FFI bindings for scripting runtimes</text>
+  <text x="195" y="108" text-anchor="end" fill="#e6edf3" font-size="13" font-weight="600">Python 3 (C-FFI par)</text>
+  <rect x="208" y="90" width="500" height="24" rx="5" fill="#3fb950">
+    <animate attributeName="width" from="0" to="500" dur="0.7s" begin="0.00s" fill="freeze"/>
+  </rect>
+  <text x="718" y="107" fill="#f0f6fc" font-size="12" font-weight="700">203.1x <tspan fill="#8b949e" font-weight="400">(0.912 ms vs 185.294 ms)</tspan></text>
+  <text x="195" y="146" text-anchor="end" fill="#e6edf3" font-size="13" font-weight="600">Ruby (C-FFI par)</text>
+  <rect x="208" y="128" width="240" height="24" rx="5" fill="#58a6ff">
+    <animate attributeName="width" from="0" to="240" dur="0.7s" begin="0.08s" fill="freeze"/>
+  </rect>
+  <text x="458" y="145" fill="#f0f6fc" font-size="12" font-weight="700">29.5x <tspan fill="#8b949e" font-weight="400">(2.675 ms vs 78.826 ms)</tspan></text>
+  <text x="195" y="184" text-anchor="end" fill="#e6edf3" font-size="13" font-weight="600">Deno (C-FFI par)</text>
+  <rect x="208" y="166" width="145" height="24" rx="5" fill="#79c0ff">
+    <animate attributeName="width" from="0" to="145" dur="0.7s" begin="0.16s" fill="freeze"/>
+  </rect>
+  <text x="363" y="183" fill="#f0f6fc" font-size="12" font-weight="700">9.7x <tspan fill="#8b949e" font-weight="400">(1.395 ms vs 13.535 ms)</tspan></text>
+  <text x="195" y="222" text-anchor="end" fill="#e6edf3" font-size="13" font-weight="600">Go 1.22 (Native)</text>
+  <rect x="208" y="204" width="110" height="24" rx="5" fill="#d2a8ff">
+    <animate attributeName="width" from="0" to="110" dur="0.7s" begin="0.24s" fill="freeze"/>
+  </rect>
+  <text x="328" y="221" fill="#f0f6fc" font-size="12" font-weight="700">5.95x <tspan fill="#8b949e" font-weight="400">(8.575 ms vs 51.055 ms)</tspan></text>
+  <text x="195" y="260" text-anchor="end" fill="#e6edf3" font-size="13" font-weight="600">C++17 (Native)</text>
+  <rect x="208" y="242" width="95" height="24" rx="5" fill="#a371f7">
+    <animate attributeName="width" from="0" to="95" dur="0.7s" begin="0.32s" fill="freeze"/>
+  </rect>
+  <text x="313" y="259" fill="#f0f6fc" font-size="12" font-weight="700">4.9x <tspan fill="#8b949e" font-weight="400">(2.836 ms vs 13.897 ms)</tspan></text>
+  <text x="195" y="298" text-anchor="end" fill="#e6edf3" font-size="13" font-weight="600">Java 17 (Native)</text>
+  <rect x="208" y="280" width="95" height="24" rx="5" fill="#d29922">
+    <animate attributeName="width" from="0" to="95" dur="0.7s" begin="0.40s" fill="freeze"/>
+  </rect>
+  <text x="313" y="297" fill="#f0f6fc" font-size="12" font-weight="700">4.9x <tspan fill="#8b949e" font-weight="400">(7.996 ms vs 39.190 ms)</tspan></text>
+  <text x="195" y="336" text-anchor="end" fill="#e6edf3" font-size="13" font-weight="600">Swift (Native)</text>
+  <rect x="208" y="318" width="72" height="24" rx="5" fill="#f0883e">
+    <animate attributeName="width" from="0" to="72" dur="0.7s" begin="0.48s" fill="freeze"/>
+  </rect>
+  <text x="290" y="335" fill="#f0f6fc" font-size="12" font-weight="700">3.22x <tspan fill="#8b949e" font-weight="400">(14.378 ms vs 46.246 ms)</tspan></text>
+  <text x="195" y="374" text-anchor="end" fill="#e6edf3" font-size="13" font-weight="600">Rust (Native)</text>
+  <rect x="208" y="356" width="60" height="24" rx="5" fill="#ffa657">
+    <animate attributeName="width" from="0" to="60" dur="0.7s" begin="0.56s" fill="freeze"/>
+  </rect>
+  <text x="278" y="373" fill="#f0f6fc" font-size="12" font-weight="700">2.63x <tspan fill="#8b949e" font-weight="400">(6.862 ms vs 18.064 ms)</tspan></text>
+</svg>

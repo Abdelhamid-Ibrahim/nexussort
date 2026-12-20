@@ -108,6 +108,9 @@ See `nexus60_c.h` for `nexus60_sort_u32`, `nexus60_parallel_sort_u32`, `nexus60_
 | **`nexus60::parallel_sort`** | Par | **1.40** | **15.08** | 136.91 |
 
 ### 2. Ten-Language Comparison (`1M` random 32-bit keys)
+
+![Ten-Language Speedup](docs/lang_speedup.svg)
+
 - **Native compiled/JIT** (`langs/`): C++ **4.90×**, Rust **2.63×**, Java 17 **4.90×**, Go 1.22 **5.95×**, Swift **3.22×**, Node.js **1.25×**, Deno **1.21×** vs each language's own stdlib sort.
 - **Via C-FFI (`libnexus60`)**: Python 3 (`ctypes`) **203.1×** (`0.912 ms` vs `185.294 ms`), Ruby (`Fiddle`) **29.5×** (`2.675 ms` vs `78.826 ms`), Deno (`Deno.dlopen`) **9.7×** (`1.395 ms` vs `13.535 ms`).
 
