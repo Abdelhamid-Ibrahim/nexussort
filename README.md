@@ -1,5 +1,6 @@
 # NexusSort
 
+[![CI](https://github.com/Abdelhamid-Ibrahim/nexussort/actions/workflows/ci.yml/badge.svg)](https://github.com/Abdelhamid-Ibrahim/nexussort/actions/workflows/ci.yml)
 [![Version](https://img.shields.io/badge/release-v1.0.0-blue.svg)](https://github.com/Abdelhamid-Ibrahim/nexussort/releases/tag/v1.0.0)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![C++17](https://img.shields.io/badge/C%2B%2B-17-00599C.svg)](nexus60.hpp)
