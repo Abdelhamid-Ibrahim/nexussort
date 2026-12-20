@@ -1,0 +1,9 @@
+[package]
+name = "nexus60"
+version = "0.60.0"
+edition = "2021"
+description = "Zero-heap, <64 KiB stack-bounded hybrid MSD/LSD radix sorter"
+license = "MIT"
+
+[lib]
+path = "nexus60.rs"

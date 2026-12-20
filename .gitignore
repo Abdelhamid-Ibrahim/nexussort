@@ -1,0 +1,28 @@
+# Compiled binaries & libraries
+test60
+bench60
+bench_sota
+bench_rivals
+randomized60
+mem_probe
+perf_runner
+perf_runner_linux
+*.o
+*.su
+*.dylib
+*.so
+*.class
+
+# LaTeX build artifacts (keep nexus_paper.pdf)
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+
+# Logs & OS files
+.DS_Store
+*.zip
