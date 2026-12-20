@@ -2,6 +2,7 @@
 \usepackage[margin=0.8in]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{booktabs}
+\usepackage{graphicx}
 \usepackage{hyperref}
 
 \newtheorem{theorem}{Theorem}
@@ -78,7 +79,7 @@ On AMD EPYC 9V74 ($n = 10^6, K = 50{,}176$, 21 runs/mode), V58 achieved medians 
 \centering
 \caption{1M-element median, p95, and max latency (ms) on Apple Silicon (\texttt{arm64}).}
 \label{tab:bench60}
-\small
+\resizebox{\columnwidth}{!}{%
 \begin{tabular}{@{}lrrrrrr@{}}
 \toprule
 Mode & \texttt{std} & V58 & V60 & V60 p95 & V60 max & V60/V58 \\
@@ -94,7 +95,8 @@ Mode & \texttt{std} & V58 & V60 & V60 p95 & V60 max & V60/V58 \\
 \texttt{full\_u32} & 14.937 & N/A   & 3.109 & 4.025 & 4.868 & N/A \\
 \texttt{full\_u64} & 18.231 & N/A   & 6.276 & 7.475 & 8.258 & N/A \\
 \bottomrule
-\end{tabular}
+\end{tabular}%
+}
 \end{table}
 
 \subsection{Cache and Branch Profiling}
@@ -104,7 +106,7 @@ Table~\ref{tab:cg} shows Valgrind Cachegrind (\texttt{--cache-sim=yes --branch-s
 \centering
 \caption{Simulated Cachegrind instructions (\texttt{Ir}), L1D/LLD read misses (\texttt{D1mr}, \texttt{DLmr}), and branch mispredictions (\texttt{Bcm}).}
 \label{tab:cg}
-\small
+\resizebox{\columnwidth}{!}{%
 \begin{tabular}{@{}llrrrr@{}}
 \toprule
 Workload & Algo & \texttt{Ir} (M) & \texttt{D1mr} (K) & \texttt{DLmr} (K) & \texttt{Bcm} (K) \\
@@ -118,7 +120,8 @@ Workload & Algo & \texttt{Ir} (M) & \texttt{D1mr} (K) & \texttt{DLmr} (K) & \tex
 \texttt{full\_u32} & V60 & \textbf{171.6} & 842.1 & \textbf{321.3} & \textbf{389.0} \\
 \texttt{full\_u32} & \texttt{std} & 213.7 & \textbf{782.5} & 466.5 & 8,765.3 \\
 \bottomrule
-\end{tabular}
+\end{tabular}%
+}
 \end{table}
 
 \subsection{Comparison Against Google \texttt{hwy::VQSort} (1M to 100M)}
@@ -128,7 +131,7 @@ Table~\ref{tab:sota} compares single-threaded \texttt{nexus60::sort} and multi-t
 \centering
 \caption{Latency (ms) vs.\ Google \texttt{hwy::VQSort} and \texttt{std::sort} (\texttt{arm64}).}
 \label{tab:sota}
-\small
+\resizebox{\columnwidth}{!}{%
 \begin{tabular}{@{}lrrrrrr@{}}
 \toprule
 Mode & $n$ & \texttt{std} & \texttt{VQSort} & V60 & V60-Par & Par/VQ \\
@@ -141,7 +144,8 @@ Mode & $n$ & \texttt{std} & \texttt{VQSort} & V60 & V60-Par & Par/VQ \\
 \texttt{full\_u32}& 10M  &  154.240 &  105.338 &  32.230 &   \textbf{7.880} & 13.37$\times$ \\
 \texttt{full\_u32}& 100M & 1656.990 & 1221.370 & 393.620 &  \textbf{64.120} & 19.05$\times$ \\
 \bottomrule
-\end{tabular}
+\end{tabular}%
+}
 \end{table}
 
 \subsection{Comparison Against \texttt{ska\_sort}, \texttt{ips4o}, and \texttt{parlay::integer\_sort}}
@@ -151,7 +155,7 @@ Table~\ref{tab:rivals} compares NexusSort V60 against \texttt{ska\_sort}~\cite{s
 \centering
 \caption{Head-to-head vs.\ SOTA CPU sorters (\texttt{full\_u32}, best ms, OrbStack Linux \texttt{arm64}).}
 \label{tab:rivals}
-\small
+\resizebox{\columnwidth}{!}{%
 \begin{tabular}{@{}lrrrr@{}}
 \toprule
 Sorter & Mode & 1M & 10M & 100M \\
@@ -165,7 +169,8 @@ Sorter & Mode & 1M & 10M & 100M \\
 \texttt{parlay::integer\_sort} & Par & 2.92 & 30.00 & \textbf{131.72} \\
 \textbf{\texttt{nexus60::parallel\_sort}} & Par & \textbf{1.40} & \textbf{15.08} & 136.91 \\
 \bottomrule
-\end{tabular}
+\end{tabular}%
+}
 \end{table}
 
 \subsection{String Radix and Unified Dispatch}
@@ -178,7 +183,7 @@ We implemented native NexusSort V60 across 10 languages/runtimes (zero FFI) and 
 \centering
 \caption{1M random 32-bit integer sort: native NexusSort vs.\ each language's own standard sort (ms).}
 \label{tab:langs}
-\small
+\resizebox{\columnwidth}{!}{%
 \begin{tabular}{@{}lrrr@{}}
 \toprule
 Language & Stdlib (ms) & Native Nexus (ms) & Speedup \\
@@ -198,7 +203,8 @@ Python 3 (C-FFI \texttt{par}) & 185.294 & \textbf{0.912} & \textbf{203.1$\times$
 Deno (C-FFI \texttt{par}) & 13.535 & \textbf{1.395} & \textbf{9.7$\times$} \\
 Ruby (C-FFI \texttt{par}) & 78.826 & \textbf{2.675} & \textbf{29.5$\times$} \\
 \bottomrule
-\end{tabular}
+\end{tabular}%
+}
 \end{table}
 
 \section{Related Work and Conclusion}
