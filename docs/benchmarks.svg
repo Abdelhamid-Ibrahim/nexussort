@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 380" width="100%" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif">
+  <rect width="920" height="380" rx="14" fill="#0d1117"/>
+  <text x="460" y="38" text-anchor="middle" fill="#f0f6fc" font-size="20" font-weight="700">100 Million Random uint32_t Keys (macOS arm64, Lower is Better)</text>
+  <text x="460" y="60" text-anchor="middle" fill="#8b949e" font-size="13">nexus60::parallel_sort reaches 64.12 ms (1.56 billion keys/sec) — 25.84x faster than std::sort</text>
+  <text x="235" y="114" text-anchor="end" fill="#e6edf3" font-size="13" font-weight="600">std::sort (Seq)</text>
+  <rect x="248" y="95" width="500.0" height="28" rx="5" fill="#6e7681"/>
+  <text x="758.0" y="114" fill="#f0f6fc" font-size="12" font-weight="600">1656.99 ms</text>
+  <text x="235" y="158" text-anchor="end" fill="#e6edf3" font-size="13" font-weight="600">hwy::VQSort (Seq)</text>
+  <rect x="248" y="139" width="368.6" height="28" rx="5" fill="#8b949e"/>
+  <text x="626.6" y="158" fill="#f0f6fc" font-size="12" font-weight="600">1221.37 ms</text>
+  <text x="235" y="202" text-anchor="end" fill="#e6edf3" font-size="13" font-weight="600">ska_sort (Seq)</text>
+  <rect x="248" y="183" width="301.6" height="28" rx="5" fill="#d29922"/>
+  <text x="559.6" y="202" fill="#f0f6fc" font-size="12" font-weight="600">999.51 ms</text>
+  <text x="235" y="246" text-anchor="end" fill="#e6edf3" font-size="13" font-weight="600">nexus60::sort (Seq, 0 Heap)</text>
+  <rect x="248" y="227" width="118.8" height="28" rx="5" fill="#58a6ff"/>
+  <text x="376.8" y="246" fill="#f0f6fc" font-size="12" font-weight="600">393.62 ms  (4.21x vs std)</text>
+  <text x="235" y="290" text-anchor="end" fill="#e6edf3" font-size="13" font-weight="600">parlay::integer_sort (Par)</text>
+  <rect x="248" y="271" width="29.8" height="28" rx="5" fill="#a371f7"/>
+  <text x="287.8" y="290" fill="#f0f6fc" font-size="12" font-weight="600">98.83 ms  (16.77x vs std)</text>
+  <text x="235" y="334" text-anchor="end" fill="#e6edf3" font-size="13" font-weight="600">nexus60::parallel_sort (Par)</text>
+  <rect x="248" y="315" width="19.3" height="28" rx="5" fill="#3fb950"/>
+  <text x="277.3" y="334" fill="#f0f6fc" font-size="12" font-weight="600">64.12 ms  (25.84x vs std · 1.54x vs parlay)</text>
+</svg>

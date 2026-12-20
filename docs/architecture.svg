@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 420" width="100%" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif">
+  <rect width="920" height="420" rx="14" fill="#0d1117"/>
+  <text x="460" y="38" text-anchor="middle" fill="#f0f6fc" font-size="20" font-weight="700">NexusSort Architecture: Zero-Heap Stack-Bounded &amp; Parallel Pipeline</text>
+  <text x="460" y="60" text-anchor="middle" fill="#8b949e" font-size="13">Adaptive dispatch across exact minimal-write (w = d) and high-throughput MSD/LSD radix modes</text>
+
+  <!-- Input box -->
+  <rect x="330" y="80" width="260" height="48" rx="8" fill="#161b22" stroke="#58a6ff" stroke-width="1.5"/>
+  <text x="460" y="102" text-anchor="middle" fill="#f0f6fc" font-size="14" font-weight="600">Input Array A[0..n)</text>
+  <text x="460" y="120" text-anchor="middle" fill="#8b949e" font-size="11">u32 / u64 / i32 / i64 / f32 / f64 / string / struct</text>
+
+  <!-- Branch lines -->
+  <path d="M460 128 L460 148 M460 148 L155 148 L155 170 M460 148 L460 170 M460 148 L765 148 L765 170" stroke="#30363d" stroke-width="2" fill="none"/>
+
+  <!-- Left: Exact Minimal-Write (V58 / sparse) -->
+  <rect x="25" y="170" width="260" height="220" rx="10" fill="#161b22" stroke="#3fb950" stroke-width="1.5"/>
+  <text x="155" y="196" text-anchor="middle" fill="#3fb950" font-size="14" font-weight="700">Exact Minimal-Write (w = d)</text>
+  <text x="155" y="214" text-anchor="middle" fill="#8b949e" font-size="11">0 Heap · &lt; 64 KiB Stack</text>
+  <rect x="42" y="228" width="226" height="42" rx="6" fill="#0d1117" stroke="#238636"/>
+  <text x="155" y="246" text-anchor="middle" fill="#e6edf3" font-size="12" font-weight="600">V58 Dense (K ≤ 65,536)</text>
+  <text x="155" y="262" text-anchor="middle" fill="#8b949e" font-size="10">9 Packed Layouts + Reverse Byte Staging</text>
+  <rect x="42" y="280" width="226" height="42" rx="6" fill="#0d1117" stroke="#238636"/>
+  <text x="155" y="298" text-anchor="middle" fill="#e6edf3" font-size="12" font-weight="600">3-Byte Residual Prediction</text>
+  <text x="155" y="314" text-anchor="middle" fill="#8b949e" font-size="10">12-bit signed δ ∈ [-2048, 2047]</text>
+  <rect x="42" y="332" width="226" height="42" rx="6" fill="#0d1117" stroke="#238636"/>
+  <text x="155" y="350" text-anchor="middle" fill="#e6edf3" font-size="12" font-weight="600">Sparse Exact (2³² keys, D ≤ 1024)</text>
+  <text x="155" y="366" text-anchor="middle" fill="#8b949e" font-size="10">~32.3 KiB stack hash + cycle permute</text>
+
+  <!-- Center: Single-Threaded Zero-Heap V60 -->
+  <rect x="330" y="170" width="260" height="220" rx="10" fill="#161b22" stroke="#58a6ff" stroke-width="1.5"/>
+  <text x="460" y="196" text-anchor="middle" fill="#58a6ff" font-size="14" font-weight="700">Zero-Heap Radix (nexus60::sort)</text>
+  <text x="460" y="214" text-anchor="middle" fill="#8b949e" font-size="11">0 Heap · ~38–56 KiB Stack</text>
+  <rect x="347" y="228" width="226" height="42" rx="6" fill="#0d1117" stroke="#1f6feb"/>
+  <text x="460" y="246" text-anchor="middle" fill="#e6edf3" font-size="12" font-weight="600">NaN Partition + Bit Codec</text>
+  <text x="460" y="262" text-anchor="middle" fill="#8b949e" font-size="10">Strict-aliasing-safe int/float/double</text>
+  <rect x="347" y="280" width="226" height="42" rx="6" fill="#0d1117" stroke="#1f6feb"/>
+  <text x="460" y="298" text-anchor="middle" fill="#e6edf3" font-size="12" font-weight="600">8/11-Bit MSD + 32-Way Queue</text>
+  <text x="460" y="314" text-anchor="middle" fill="#8b949e" font-size="10">Strided holes + prefetch latency hiding</text>
+  <rect x="347" y="332" width="226" height="42" rx="6" fill="#0d1117" stroke="#1f6feb"/>
+  <text x="460" y="350" text-anchor="middle" fill="#e6edf3" font-size="12" font-weight="600">32 KiB L1 LSD + Small Network</text>
+  <text x="460" y="366" text-anchor="middle" fill="#8b949e" font-size="10">n ≤ 8192 in L1 · n ≤ 32 cswap/insert</text>
+
+  <!-- Right: Parallel Cache-Line Scatter -->
+  <rect x="635" y="170" width="260" height="220" rx="10" fill="#161b22" stroke="#d2a8ff" stroke-width="1.5"/>
+  <text x="765" y="196" text-anchor="middle" fill="#d2a8ff" font-size="14" font-weight="700">Parallel (nexus60::parallel_sort)</text>
+  <text x="765" y="214" text-anchor="middle" fill="#8b949e" font-size="11">1.56B keys/s on 100M u32 (arm64)</text>
+  <rect x="652" y="228" width="226" height="42" rx="6" fill="#0d1117" stroke="#8957e5"/>
+  <text x="765" y="246" text-anchor="middle" fill="#e6edf3" font-size="12" font-weight="600">Parallel Local Histograms</text>
+  <text x="765" y="262" text-anchor="middle" fill="#8b949e" font-size="10">1 KiB/thread · Disjoint prefix offsets</text>
+  <rect x="652" y="280" width="226" height="42" rx="6" fill="#0d1117" stroke="#8957e5"/>
+  <text x="765" y="298" text-anchor="middle" fill="#e6edf3" font-size="12" font-weight="600">64-Byte Cache-Line Scatter</text>
+  <text x="765" y="314" text-anchor="middle" fill="#8b949e" font-size="10">Lock-free L1 buffers flushed to tmp</text>
+  <rect x="652" y="332" width="226" height="42" rx="6" fill="#0d1117" stroke="#8957e5"/>
+  <text x="765" y="350" text-anchor="middle" fill="#e6edf3" font-size="12" font-weight="600">Zero-Copy Sub-Bucket Stealing</text>
+  <text x="765" y="366" text-anchor="middle" fill="#8b949e" font-size="10">tmp → a direct scatter (no memcpy)</text>
+</svg>

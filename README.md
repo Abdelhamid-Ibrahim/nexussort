@@ -7,6 +7,21 @@
 
 **NexusSort** is a zero-heap-allocation, `< 64 KiB` stack-bounded family of in-place integer, floating-point, string, and struct-projection sorting algorithms, paired with a multi-threaded cache-line-buffered parallel sorter (`1.56 billion keys/sec` on `100M` `uint32_t` keys on Apple Silicon `arm64`) and a specialized exact-minimal-write ($w = d$) engine for write-constrained systems.
 
+![NexusSort Architecture](docs/architecture.svg)
+
+---
+
+## How It Works
+
+1. **Zero-Heap Radix (`nexus60::sort`)**:
+   - **Pre-scan & `NaN` Partition**: Partitions floating-point `NaN`s to the tail and computes a bit-difference mask `diff` to skip constant bytes and already-sorted inputs.
+   - **8/11-Bit MSD + 32-Way Prefetch Queue**: Partitions large arrays (`n > SCRATCH_CAP`) in-place using a 4-lane unrolled histogram and a 32-entry strided hole-queue that hides DRAM latency.
+   - **32 KiB L1-Resident LSD + Small Network**: Subarrays with `n <= 8192` (`u32`) or `<= 4096` (`u64`) switch to sequential L1-resident counting passes; `n <= 32` finishes with branchless `cswap` networks and insertion sort.
+2. **Parallel Cache-Line Scatter (`nexus60::parallel_sort`)**:
+   - Threads compute local 1 KiB histograms over disjoint slices, scatter into `tmp` using **64-byte L1 cache-line buffers** (`16` `u32`s / `8` `u64`s per bucket), and work-steal sub-buckets with zero-copy `tmp -> a` scatter.
+3. **Exact Minimal-Write (`nexus58::sort` & `sparse_exact_sort`)**:
+   - Fits both region directories and packed key cursors inside `< 64 KiB` stack via 9 adaptive layouts, **reverse in-place byte-staging expansion**, and a **3-byte residual-predicted directory** (`[-2048, 2047]`), guaranteeing $w = d$ array writes.
+
 ---
 
 ## Highlights
@@ -65,6 +80,8 @@ See `nexus60_c.h` for `nexus60_sort_u32`, `nexus60_parallel_sort_u32`, `nexus60_
 ---
 
 ## Benchmarks (`arm64`)
+
+![100M Benchmark Comparison](docs/benchmarks.svg)
 
 ### 1. SOTA CPU Rivals (`full_u32`, best ms)
 
